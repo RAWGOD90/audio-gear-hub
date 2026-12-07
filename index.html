@@ -379,9 +379,40 @@
     .card-main { gap: .6rem; }
     .thumb { width: 88px; height: 88px; border-radius: 12px; }
   }
+
+  /* ---------- 최상단 대가성(제휴) 고지 ---------- */
+  .ad-disclosure-bar {
+    background: #b45309;
+    color: #fff;
+    border-bottom: 3px solid #7c2d12;
+  }
+  .ad-disclosure-bar .wrap {
+    display: flex; align-items: center; justify-content: center;
+    gap: .6rem; flex-wrap: wrap; padding: .72rem 0;
+  }
+  .ad-disclosure-bar p {
+    margin: 0; font-size: 1.05rem; font-weight: 800; line-height: 1.4;
+    letter-spacing: -.01em; text-align: center; color: #fff;
+  }
+  .ad-badge {
+    flex: none; background: #fff; color: #9a3412;
+    font-size: .84rem; font-weight: 800; letter-spacing: .04em;
+    padding: .16rem .6rem; border-radius: 999px;
+  }
+  @media (max-width: 640px) {
+    .ad-disclosure-bar .wrap { padding: .6rem 0; gap: .4rem; }
+    .ad-disclosure-bar p { font-size: .95rem; }
+  }
 </style>
 </head>
 <body>
+
+<div class="ad-disclosure-bar" role="note" aria-label="제휴 광고 고지">
+  <div class="wrap">
+    <span class="ad-badge">광고</span>
+    <p>이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  </div>
+</div>
 
 <header class="site-header">
   <div class="wrap">
@@ -832,7 +863,7 @@ function cardHTML(p) {
            data-affiliate="${p.id}" target="_blank" rel="sponsored nofollow noopener">
           최저가·제휴 링크 보기<span class="arrow" aria-hidden="true">↗</span>
         </a>
-        <p class="disclosure-inline">쿠팡 파트너스 활동으로 수수료를 받을 수 있습니다.</p>
+        <p class="disclosure-inline">이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
       </div>
     </article>`;
 }
